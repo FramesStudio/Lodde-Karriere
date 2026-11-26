@@ -271,6 +271,32 @@ html.motion .arches-m span{animation:archUp2 1.3s var(--ease) backwards;animatio
   .qf-proof{font-size:12.5px;gap:4px 12px}
 }
 
+/* Hero-Formular: hervorgehobene Karte mit Lime-Rahmen */
+.hero .qf{padding:24px 24px 20px;border-radius:28px;background:#fff;box-shadow:0 0 0 6px rgba(182,212,56,.26),0 0 0 1px rgba(162,193,31,.55),0 50px 90px -44px rgba(17,20,18,.45)}
+.hero .qf-lg{font-size:16.5px;margin-bottom:14px}
+.hero .qf-lg .kicker{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:11px;letter-spacing:.12em}
+.hero .qf-lg .kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.hero .chip span{height:46px;padding:0 20px;font-size:15.5px;background:var(--bg-2);border-color:transparent}
+.hero .chip:hover span{background:#E9EADF;border-color:transparent}
+.hero .chip input:checked+span{background:var(--ink);color:#fff}
+.hero .qf-row{gap:10px;margin-top:12px}
+.hero .fl input{height:60px;background:var(--bg-2);border-radius:16px;font-size:16.5px}
+.hero .fl label{top:20px}
+.hero .fl input:focus,.hero .fl input:not(:placeholder-shown){background:#fff}
+.hero .qf .btn[type=submit]{height:60px;padding:0 8px 0 26px;font-size:16.5px}
+.hero .qf .btn[type=submit] .arr{width:44px;height:44px}
+.hero .qf-proof{margin-top:16px;font-size:14px;color:var(--ink)}
+@media (max-width:640px){
+  .hero .qf{padding:16px 14px 14px;border-radius:22px;box-shadow:0 0 0 5px rgba(182,212,56,.26),0 0 0 1px rgba(162,193,31,.55),0 36px 70px -40px rgba(17,20,18,.45)}
+  .hero .qf-lg{font-size:15px;flex-direction:column-reverse;align-items:flex-start;gap:10px}
+  .hero .qf-lg .kicker{display:inline-flex;padding:5px 10px;font-size:10px;white-space:nowrap}
+  .hero .chip span{height:42px;padding:0 8px;font-size:14px}
+  .hero .fl input{height:56px}
+  .hero .fl label{top:18px}
+  .hero .qf .btn[type=submit]{height:56px}
+  .hero .qf-proof{font-size:12.5px}
+}
+
 /* ═════════════ Portal: Ein Tag bei uns ═════════════ */
 .portal{position:relative;background:var(--bg)}
 .pv{position:relative;overflow:hidden}
@@ -293,6 +319,7 @@ html.motion .arches-m span{animation:archUp2 1.3s var(--ease) backwards;animatio
 
 html.motion .portal{height:680vh}
 html.motion .pv{position:sticky;top:0;height:100vh;height:100svh}
+html.motion .portal.exit .pv{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--pvx,0px)),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--pvx,0px)),transparent)}
 html.motion .pv-intro{position:absolute;inset:0;padding:var(--hdr) 0 0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 html.motion .pv-gap{display:block;flex:none;width:var(--gw,380px);height:var(--gh,520px)}
 html.motion .pv-w{will-change:transform,opacity}
@@ -400,7 +427,7 @@ html.motion .pk.in:hover .obj{transform:translateY(-4px) rotate(-5deg);transitio
 }
 
 /* ═════════════ Teamflug ═════════════ */
-.zw{position:relative;background:var(--bg-2)}
+.zw{position:relative;background:var(--bg)}
 .zv{position:relative;overflow:hidden;padding:clamp(110px,12vw,170px) 0}
 .zv-stage{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:min(100% - 2*var(--gut),var(--max));margin:48px auto 0}
 .zi{margin:0}
@@ -417,7 +444,7 @@ html.motion .zv-stage{position:absolute;inset:0;display:block;width:auto;margin:
 html.motion .zi{position:absolute;left:50%;top:52%;width:calc(var(--w) * var(--zs,1));visibility:hidden;will-change:transform,opacity}
 html.motion .zi img{border-radius:16px;box-shadow:0 40px 70px -34px rgba(30,40,20,.45)}
 html.motion .zv-vig{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(ellipse 44% 30% at 50% 52%,rgba(242,242,236,.97) 0%,rgba(242,242,236,.9) 46%,rgba(242,242,236,.45) 74%,rgba(242,242,236,0) 100%)}
+  background:radial-gradient(ellipse 44% 30% at 50% 52%,rgba(250,250,247,.97) 0%,rgba(250,250,247,.9) 46%,rgba(250,250,247,.45) 74%,rgba(250,250,247,0) 100%)}
 html.motion .zw-beat{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.3s var(--ease);pointer-events:none}
 html.motion .zw-beat.on{opacity:1;transform:none;pointer-events:auto}
 .zw .h2{font-size:clamp(48px,7.6vw,132px)}
@@ -442,6 +469,7 @@ html.motion .zw-beat.on{opacity:1;transform:none;pointer-events:auto}
 /* ganzes Team, ungeschnitten: Bildformat = Fotoformat, Schrift überlappt nur den Boden */
 .fin-media{position:relative;aspect-ratio:2560/1260;overflow:hidden}
 .fin-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fin-media::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:16%;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 0%,rgba(250,250,247,.82) 22%,rgba(250,250,247,.45) 52%,rgba(250,250,247,.14) 80%,rgba(250,250,247,0) 100%)}
 .fin-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,17,15,0) 74%,rgba(14,17,15,.55) 90%,var(--night) 100%)}
 .fin-head{position:relative;z-index:2;margin-top:calc(-1 * clamp(30px,6vw,110px))}
 .fin-head .h2{font-size:clamp(52px,8.6vw,156px);margin-top:.18em}
@@ -1071,7 +1099,7 @@ if (MOTION) {
     const w1 = $('.pv-w1', sec), w2 = $('.pv-w2', sec), intro = $('.pv-intro', sec);
     const bar = $('.pv-bar', sec), fills = $$('.pv-bar i', sec), chap = $('.pv-chap', sec);
     const N = scs.length;
-    let top = 0, len = 1, p = 0, lastP = -1, w0 = 400, h0 = 540, cy = 0, mob = false, hdrH = 74, chapI = -1, dpr = 1, near = true;
+    let top = 0, len = 1, p = 0, lastP = -1, w0 = 400, h0 = 540, cy = 0, mob = false, hdrH = 74, chapI = -1, dpr = 1, near = true, lastEx = -1;
     const st = scs.map(() => ({ o: -1, s: -1, on: null }));
     imgs.forEach(i => { i.loading = 'eager'; });
     // Fokuspunkt je Bild (Gesichter) – Handy-Variante, wenn die -m-Datei geladen wurde
@@ -1220,6 +1248,9 @@ if (MOTION) {
         if (Math.abs(pT - p) < .0002) p = pT;
         const moving = Math.abs(p - lastP) > .0002;
         if (moving) { render(p, now / 1000); lastP = p; }
+        // Ausgang: unterer Bildrand läuft weich in den hellen Hintergrund
+        const ex = Math.round(clamp((sy - top - len) / (vh * .5)) * vh * .5);
+        if (ex !== lastEx) { lastEx = ex; sec.classList.toggle('exit', ex > 0); sec.style.setProperty('--pvx', ex + 'px'); }
       }
     });
   });
